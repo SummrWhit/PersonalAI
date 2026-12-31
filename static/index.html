@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PersonalAI · 私人资料库</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div id="notice" role="alert" hidden></div>
+  <main id="gate" hidden>
+    <form id="login">
+      <div class="brand"><span>✳</span> PersonalAI</div>
+      <h1>打开私人资料库</h1>
+      <label>个人访问密钥<input type="password" id="secret" required autocomplete="current-password"></label>
+      <button class="primary">登录</button>
+    </form>
+  </main>
+  <div id="desk" hidden>
+    <header><div class="brand"><span>✳</span> PersonalAI</div>
+      <span id="node"></span><button id="logout">退出</button>
+    </header>
+    <main class="grid">
+      <aside>
+        <button class="primary" id="new">＋ 新建笔记</button>
+        <input id="query" type="search" aria-label="搜索标题或原文" placeholder="搜索标题或原文">
+        <div class="caption">我的笔记</div>
+        <nav id="notes"></nav>
+        <div class="actions"><button id="prev">上一页</button><button id="next">下一页</button></div>
+        <button id="legacy">历史文本任务</button>
+      </aside>
+      <article>
+        <form id="editor">
+          <div class="caption" id="mode">新建笔记</div>
+          <input id="title" aria-label="标题" placeholder="笔记标题" required maxlength="160">
+          <label>原文<textarea id="body" rows="9" maxlength="6000" placeholder="粘贴资料，或写下今天的想法…" required></textarea></label>
+          <label>来源链接（可选，仅保存网址）<input type="url" id="url" maxlength="2000" placeholder="https://"></label>
+          <label>针对原文提问（可选）<textarea rows="2" id="prompt" maxlength="1000" placeholder="这段资料里，哪些内容值得回顾？"></textarea></label>
+          <div class="actions"><button class="primary" id="save">保存笔记</button><button type="button" id="back">取消编辑</button></div>
+        </form>
+        <section id="detail" hidden>
+          <div class="actions"><span id="stamp" class="caption"></span><button id="edit">替换原文</button><button id="remove">删除</button></div>
+          <h1 id="heading"></h1>
+          <p id="source"></p>
+          <a id="link" rel="noreferrer" target="_blank">打开原始链接 ↗</a>
+          <form id="ask"><label>根据这篇笔记提问<textarea rows="2" id="question" maxlength="1000" required placeholder="输入问题，每次仅依据当前原文回答"></textarea></label><button class="primary">提交问题</button></form>
+        </section>
+        <section id="history" hidden><h2>历史文本任务</h2></section>
+        <div id="answers"></div>
+      </article>
+    </main>
+  </div>
+</body>
+</html>
