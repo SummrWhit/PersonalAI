@@ -24,7 +24,11 @@ if ($Configure) {
         New-Item -ItemType Directory -Path $config | Out-Null
     }
     if (-not (Test-Path -LiteralPath $runtime)) {
-        & py -3 -m venv (Join-Path $config 'venv')
+        if (Get-Command py.exe -ErrorAction SilentlyContinue) {
+            & py.exe -3 -m venv (Join-Path $config 'venv')
+        } else {
+            & python.exe -m venv (Join-Path $config 'venv')
+        }
         if ($LASTEXITCODE -ne 0) { throw 'Install Python 3.11+ with py launcher' }
     }
     & $runtime -m pip install 'requests>=2.32,<3'
@@ -42,7 +46,7 @@ if ($AutoStart) {
     $shortcut.Save()
 }
 $settings = Import-Clixml -LiteralPath $file
-$mutex = New-Object System.Threading.Mutex($false, 'Local\PersonalAIWorker')
+$mutex = [System.Threading.Mutex]::new($false, 'Local\PersonalAIWorker')
 if (-not $mutex.WaitOne(0)) { throw 'Worker already running' }
 try {
     $env:PERSONALAI_URL = $settings.Server

@@ -131,6 +131,21 @@ class Contract(unittest.TestCase):
         self.assertIsNone(self.claim())
         self.assertEqual(self.get()["status"],"failed")
 
+    def test_pause_and_missing_model(self):
+        for state in ["paused","unavailable","busy"]:
+            self.agent.post("/worker/heartbeat", json={"state":state,"model":"fake"})
+            self.assertIsNone(self.agent.post("/worker/claim").json())
+        self.assertEqual(self.get()["attempts"],0)
+
+    def test_concurrent_claims(self):
+        from concurrent.futures import ThreadPoolExecutor
+        self.agent.post("/worker/heartbeat", json={"state":"ready","model":"fake"})
+        def grab(_):
+            return client().post("/worker/claim",headers={"Authorization":"Bearer "+token}).json()
+        with ThreadPoolExecutor(4) as pool:
+            results = list(pool.map(grab,range(4)))
+        self.assertEqual([r["id"] for r in results if r],[self.tid])
+
     def test_original_schema(self):
         path = Path(tmp.name)/"old.db"
         with database.db(True,path) as c:

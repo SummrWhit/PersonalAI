@@ -6,6 +6,19 @@ on:
 permissions:
   contents: read
 jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Configure and reopen worker credentials
+        shell: powershell
+        run: .\windows_test.ps1
   integration:
     runs-on: ubuntu-latest
     timeout-minutes: 8
