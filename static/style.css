@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+:root{--ink:#1e302e;--muted:#647572;--sea:#126451;--paper:#fffefa;--line:#dbe2de;--tint:#e4f1ea}
+body{margin:0;color:var(--ink);background:#f4f6f1;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit;border-radius:9px}
+button{cursor:pointer;background:transparent;border:0;padding:8px 13px;font-weight:550}
+button:hover{background:#e6ebe5}
+button.primary{background:var(--sea);color:white;padding:11px 20px}
+button.primary:hover{background:#0c4e40}
+:focus-visible{outline:3px solid #439579;outline-offset:2px}
+input,textarea{display:block;background:white;margin:7px 0 20px;width:100%;border:1px solid #ced8d2;padding:12px 14px;resize:vertical;font-weight:400;line-height:1.7}
+label{display:block;font-size:14px;font-weight:600}
+label input,label textarea{font-size:16px}
+h1,h2,h3{line-height:1.45;letter-spacing:-.025em;margin:16px 0}
+h1{font-size:clamp(24px,3.5vw,32px)}
+h3{font-size:18px}
+a{color:var(--sea)}
+.brand{display:flex;align-items:center;font-size:23px;font-weight:700;letter-spacing:-1px;gap:9px}
+.brand span{font-size:31px;color:var(--sea);line-height:1}
+#gate{display:grid;min-height:100dvh;place-items:center;padding:20px;background:radial-gradient(ellipse at 20% 0%,#deeadf,transparent 75%)}
+#login{width:min(420px,100%);background:var(--paper);padding:clamp(24px,5vw,44px);border-radius:20px;box-shadow:0 24px 90px #29453612;border:1px solid var(--line)}
+#login h1{font-size:25px;margin:32px 0 24px}
+#login button,aside>.primary{width:100%}
+#notice{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:#8c392b;color:#fff;padding:10px 20px;border-radius:10px;z-index:5;width:max-content;max-width:94vw;pointer-events:none}
+header,.grid{max-width:1210px;margin:auto}
+header,.actions{display:flex;align-items:center;gap:10px}
+header{padding:18px 28px;min-height:80px}
+#node{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}
+#node:before{content:'';width:8px;height:8px;background:#a4adaa;border-radius:50%}
+#node[data-state=ready]:before,#node[data-state=busy]:before{background:#179368}
+.grid{display:grid;grid-template-columns:285px 1fr;gap:32px;padding:0 28px 40px;align-items:start}
+aside{position:sticky;top:20px;min-width:0}
+#query{margin-top:14px;background:#fff9}
+.caption,small,.empty,#legacy{font-size:13px;color:var(--muted);font-weight:500}
+.caption{letter-spacing:.04em}
+nav{max-height:calc(100dvh - 355px);overflow:auto;margin:10px 0}
+.entry{width:100%;text-align:left;padding:13px 14px;display:grid;gap:3px;margin:2px 0;border-radius:11px}
+.entry strong,small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta{font-size:12px}
+.active,.citation{background:var(--tint);color:var(--sea)}
+#legacy{margin-top:14px}
+article{min-width:0;overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,52px);min-height:70vh}
+#title{border:none;padding:10px 0;border-radius:0;background:none;font-weight:650;font-size:26px;border-bottom:1px solid var(--line)}
+#stamp{margin-right:auto}
+#remove{color:#963e32}
+#source,.answer p{white-space:pre-wrap;line-height:1.9;font-size:16px}
+#source{max-height:40vh;overflow:auto}
+mark{background:#ffe990}
+#ask,.answer{border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
+.citation{display:block;max-width:100%;text-align:left;font-size:14px;max-height:140px;overflow:auto}
+@media(max-width:760px){
+  header{padding:16px 12px;min-height:0;gap:4px}
+  .brand{font-size:19px;gap:4px}
+  .grid{display:block;padding:0 12px 24px}
+  aside{position:static;display:grid;grid-template-columns:116px 1fr;gap:8px;margin-bottom:8px}
+  #query{min-width:0;margin:0;font-size:16px}
+  aside>.primary{padding:8px}
+  aside>.caption{display:none}
+  nav{grid-column:1/-1;display:flex;gap:6px;overflow:auto;max-height:140px;margin:0}
+  .entry{flex:0 0 180px;width:180px;padding:8px 12px}
+  .entry .meta{display:none}
+  #legacy{margin:0;justify-self:end}
+  .actions{gap:0;flex-wrap:wrap}
+  .actions button{font-size:14px;padding:7px}
+  article{padding:20px 16px;min-height:50vh}
+}
