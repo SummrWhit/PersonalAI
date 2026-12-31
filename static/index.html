@@ -40,10 +40,15 @@
           <div class="actions"><button class="primary" id="save">保存笔记</button><button type="button" id="back">取消编辑</button></div>
         </form>
         <section id="detail" hidden>
-          <div class="actions"><span id="stamp" class="caption"></span><button id="edit">替换原文</button><button id="remove">删除</button></div>
+          <div class="actions"><span id="stamp" class="caption"></span><button id="edit">编辑笔记</button><button id="remove">删除</button></div>
           <h1 id="heading"></h1>
           <p id="source"></p>
           <a id="link" rel="noreferrer" target="_blank">打开原始链接 ↗</a>
+          <details id="versions" hidden>
+            <summary>查看历史版本</summary>
+            <div class="actions"><button id="olderVersion">上一版</button><button id="newerVersion">下一版</button></div>
+            <div id="archive"></div>
+          </details>
           <form id="ask"><label>根据这篇笔记提问<textarea rows="2" id="question" maxlength="1000" required placeholder="输入问题，每次仅依据当前原文回答"></textarea></label><button class="primary">提交问题</button></form>
         </section>
         <section id="history" hidden><h2>历史文本任务</h2><button id="newer">上一页</button><button id="older">下一页</button></section>

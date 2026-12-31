@@ -1,7 +1,6 @@
 """Run with python -m unittest -v test_p0. No real network or personal data."""
 import os
 import secrets
-import sqlite3
 import tempfile
 import unittest
 import uuid
@@ -28,7 +27,7 @@ def client():
 class Contract(unittest.TestCase):
     def setUp(self):
         with database.db(True) as c:
-            for table in ("tasks", "node", "records", "requests"):
+            for table in ("tasks", "node", "records", "requests", "revisions"):
                 c.execute("DELETE FROM " + table)
         self.web = client()
         self.agent = client()
@@ -97,6 +96,9 @@ class Contract(unittest.TestCase):
         new = dict(self.note,record_id=self.rid,version=1,key=str(uuid.uuid4()),body="新版本",prompt="")
         self.assertTrue(self.web.post("/records/replace",json=new).is_success)
         self.assertEqual(self.agent.post(self.finish,json={"claim":old["claim"],"result":"x"}).status_code,409)
+        history = self.web.get("/records/"+self.rid+"/versions/1").json()
+        self.assertEqual(history["body"], self.note["body"])
+        self.assertEqual(history["tasks"][0]["status"],"cancelled")
         ask = dict(record_id=self.rid,version=1,key=str(uuid.uuid4()),prompt="内容？")
         self.assertEqual(self.web.post("/tasks",json=ask).status_code,409)
         self.assertTrue(self.web.post("/tasks",json=dict(ask,version=2)).is_success)

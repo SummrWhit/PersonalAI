@@ -1,6 +1,5 @@
 """PersonalAI P0. Run a single ASGI process behind a trusted HTTPS proxy."""
 import hashlib
-import json
 import os
 import secrets
 import threading
@@ -163,8 +162,11 @@ def save(data):
             if data.url and not data.url.startswith(("https://", "http://")):
                 raise HTTPException(422, "Invalid source URL")
             if isinstance(data, Revision):
-                # P0 replacement permanently purges the previous text and its answers.
-                erase(c, rid, version)
+                c.execute("""INSERT INTO revisions(id,title,body,url,version,updated)
+                           SELECT id,title,body,url,version,updated FROM records WHERE id=?""", (rid,))
+                c.execute("""UPDATE tasks SET status='cancelled',claim=NULL,lease=NULL
+                           WHERE record_id=? AND status IN ('queued','running')""", (rid,))
+                c.execute("DELETE FROM records WHERE id=?", (rid,))
                 version += 1
             c.execute("INSERT INTO records VALUES (?,?,?,?,?,?)",
                       (rid, data.title.strip(), data.body.strip(), data.url, version, now))
@@ -228,8 +230,21 @@ def read_record(rid: str):
         c.execute("BEGIN")
         record = dict(current(c, rid))
         record["tasks"] = [dict(r) for r in c.execute(
-            f"SELECT {PUBLIC} FROM tasks WHERE record_id=? ORDER BY created DESC", (rid,))]
+            f"SELECT {PUBLIC} FROM tasks WHERE record_id=? AND version=? ORDER BY created DESC",
+            (rid, record["version"]))]
         return record
+
+
+@app.get("/records/{rid}/versions/{version}", dependencies=[Depends(owner)])
+def history(rid: str, version: int):
+    with db() as c:
+        c.execute("BEGIN")
+        row = c.execute("SELECT * FROM revisions WHERE id=? AND version=?", (rid,version)).fetchone()
+        if not row:
+            raise HTTPException(404)
+        return {**dict(row), "tasks": [dict(r) for r in c.execute(
+            f"SELECT {PUBLIC} FROM tasks WHERE record_id=? AND version=? ORDER BY created DESC",
+            (rid,version))]}
 
 
 @app.get("/legacy", dependencies=[Depends(owner)])

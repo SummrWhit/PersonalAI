@@ -3,6 +3,7 @@ __pycache__/
 *.db*
 data/
 .venv/
+worker.pause
 backups/
 *.sqlite*
 .env.*

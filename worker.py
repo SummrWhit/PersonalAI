@@ -12,6 +12,8 @@ BASE = os.environ["PERSONALAI_URL"].rstrip("/")
 TOKEN = os.environ["PERSONALAI_WORKER_TOKEN"]
 MODEL = os.getenv("PERSONALAI_MODEL", "qwen2.5:7b")
 OLLAMA = "http://127.0.0.1:11434"
+if "cloud" in MODEL.lower():
+    raise RuntimeError("Use a locally installed model")
 PAUSE = Path(__file__).with_name("worker.pause")
 u = urlsplit(BASE)
 if not (u.scheme == "https" or (u.scheme == "http" and u.hostname in ("127.0.0.1", "localhost"))):
@@ -111,7 +113,9 @@ def main():
                 heartbeat("paused")
             else:
                 try:
-                    local("/api/show", {"model": MODEL})
+                    details = local("/api/show", {"model": MODEL})
+                    if details.get("remote_model") or details.get("remote_host"):
+                        raise ValueError("Remote models disabled")
                 except (requests.RequestException, ValueError):
                     heartbeat("unavailable")
                 else:

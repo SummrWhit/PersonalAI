@@ -41,6 +41,9 @@ def migrate():
         c.execute("""CREATE TABLE IF NOT EXISTS records (
             id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL,
             url TEXT NOT NULL, version INTEGER NOT NULL, updated REAL NOT NULL)""")
+        c.execute("""CREATE TABLE IF NOT EXISTS revisions (
+            id TEXT, title TEXT, body TEXT, url TEXT, version INTEGER, updated REAL,
+            PRIMARY KEY(id,version))""")
         c.execute("""CREATE TABLE IF NOT EXISTS requests (
             key TEXT PRIMARY KEY, digest TEXT, record_id TEXT, task_id TEXT)""")
         c.execute("""CREATE TABLE IF NOT EXISTS node (
@@ -60,6 +63,7 @@ def forget(c, rid, version):
     c.execute("""UPDATE requests SET digest=NULL WHERE task_id IN
                (SELECT id FROM tasks WHERE record_id=? AND version<=?)""", (rid, version))
     c.execute("DELETE FROM tasks WHERE record_id=? AND version<=?", (rid, version))
+    c.execute("DELETE FROM revisions WHERE id=? AND version<=?", (rid, version))
     c.execute("DELETE FROM records WHERE id=? AND version<=?", (rid, version))
     c.execute("UPDATE requests SET digest=NULL WHERE record_id=? AND task_id IS NULL", (rid,))
 
