@@ -1,0 +1,11 @@
+services:
+  core:
+    build: .
+    env_file: .env
+    environment:
+      PERSONALAI_DB: /data/tasks.db
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
